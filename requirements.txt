@@ -1,0 +1,8 @@
+aiogram
+python-dotenv
+pydantic-settings
+aiosqlite
+pyrogram
+tgcrypto
+asyncio
+sqlalchemy
