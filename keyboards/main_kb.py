@@ -3,7 +3,7 @@ from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 def main_menu_kb():
     kb = [
         [KeyboardButton(text="🛍 Сделать новый заказ")],
-        [KeyboardButton(text="📦 Мои заказы"), KeyboardButton(text="ℹ️ Помощь")]
+        [KeyboardButton(text="📦 Мои заказы"), KeyboardButton(text="❓ Помощь")]
     ]
     return ReplyKeyboardMarkup(
         keyboard=kb,
