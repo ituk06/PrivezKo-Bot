@@ -15,7 +15,8 @@ from database.requests import add_user, get_pickup_points, get_user_data, delete
 
 
 # ВСТАВЬТЕ ВАШ ID ИЗ @userinfobot
-ADMIN_IDS = [2077018827,1063348277] 
+#ADMIN_IDS = [2077018827,1063348277] #основа
+ADMIN_IDS = [-1003769670070] #тест
 
 router = Router()
 
@@ -342,10 +343,14 @@ async def send_final_order(message: types.Message, state: FSMContext):
     try:
         for admin_id in ADMIN_IDS:
             try:
-                # Отправляем текст заказа
-                await message.bot.send_message(admin_id, order_report)
+                # Отправляем текст заказа с поддержкой разметки Markdown
+                await message.bot.send_message(
+                    admin_id, 
+                    order_report, 
+                    parse_mode='Markdown' # Чтобы **текст** был жирным
+                )
                 
-                # Отправляем фото, если они есть
+                # Отправляем фото
                 if all_photos:
                     from aiogram.types import InputMediaPhoto
                     for i in range(0, len(all_photos), 10):
@@ -353,7 +358,7 @@ async def send_final_order(message: types.Message, state: FSMContext):
                         media = [InputMediaPhoto(media=p_id) for p_id in chunk]
                         await message.bot.send_media_group(admin_id, media=media)
             except Exception as e:
-                print(f"Не удалось отправить заказ админу {admin_id}: {e}")
+                print(f"Ошибка отправки на ID {admin_id}: {e}")
 
         await message.answer("✅ Заказ отправлен менеджерам!", reply_markup=main_menu_kb())
         await state.clear()
